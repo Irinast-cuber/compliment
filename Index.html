@@ -1,0 +1,2344 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#20264b">
+<title>Между строк — Анатомия комплимента</title>
+
+<style>
+:root {
+    --navy: #20264b;
+    --coral: #ed644d;
+    --pink: #e8a9bd;
+    --paper: #f5ede1;
+    --white: #fffaf3;
+    --line: rgba(32,38,75,.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--navy);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 5px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--pink);
+    color: var(--navy);
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+.serif {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.container {
+    width: min(1320px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 110px 0;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(42px, 7vw, 100px);
+    line-height: .95;
+    letter-spacing: -.06em;
+    margin: 24px 0 40px;
+}
+
+.section-index {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.section-index::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: currentColor;
+    opacity: .35;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--navy);
+    color: var(--paper);
+    position: relative;
+    z-index: 10;
+}
+
+nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    border-bottom: 1px solid #ffffff30;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 12px;
+}
+
+.nav-links a {
+    transition: color .2s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+/* HERO */
+
+.hero {
+    background: var(--navy);
+    color: var(--paper);
+    min-height: 760px;
+    padding: 70px 0 55px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(90px, 13vw, 205px);
+    letter-spacing: -.085em;
+    line-height: .77;
+    margin: 65px 0 45px;
+}
+
+.hero h1 em {
+    display: block;
+    font-weight: 400;
+    color: var(--pink);
+    padding-left: .17em;
+}
+
+.hero-description {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 410px;
+}
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--pink);
+    padding: 16px 0;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.hero-link span {
+    transition: transform .3s;
+}
+
+.hero-link:hover span {
+    transform: translateY(6px);
+}
+
+.hero-art {
+    position: relative;
+    min-height: 490px;
+    display: grid;
+    place-items: center;
+}
+
+.hero-art svg {
+    width: 100%;
+    max-width: 510px;
+    overflow: visible;
+}
+
+.bubble-one {
+    animation: floatOne 6s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.bubble-two {
+    animation: floatTwo 7s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.spark {
+    animation: spin 18s linear infinite;
+    transform-origin: 430px 75px;
+}
+
+@keyframes floatOne {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-13px) rotate(-2deg); }
+}
+
+@keyframes floatTwo {
+    0%,100% { transform: translateY(0) rotate(6deg); }
+    50% { transform: translateY(13px) rotate(2deg); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hero-note {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 11px;
+    letter-spacing: .1em;
+    opacity: .7;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #ffffff30;
+    margin-top: 55px;
+    padding-top: 20px;
+    font-size: 11px;
+    letter-spacing: .12em;
+}
+
+/* MOVING TYPE */
+
+.marquee {
+    background: var(--coral);
+    overflow: hidden;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--navy);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee-track span {
+    white-space: nowrap;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 28px;
+    padding-right: 45px;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+/* INTRO */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: end;
+}
+
+.intro-statement {
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 5vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+}
+
+.intro-statement em {
+    color: #a83729;
+    font-weight: 400;
+}
+
+.body-text {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.body-text p + p {
+    margin-top: 20px;
+}
+
+/* DOUBLE READING */
+
+.reading {
+    background: var(--pink);
+}
+
+.reading-grid {
+    display: grid;
+    grid-template-columns: .65fr 1.35fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.reading-description {
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.flip-wrap {
+    perspective: 1600px;
+}
+
+.flip-card {
+    display: grid;
+    width: 100%;
+    min-height: 350px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    transform-style: preserve-3d;
+    transition: transform .8s cubic-bezier(.2,.75,.2,1);
+}
+
+.flip-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.flip-face {
+    grid-area: 1 / 1;
+    padding: clamp(25px, 5vw, 65px);
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 350px;
+}
+
+.flip-front {
+    background: var(--paper);
+    border: 1px solid var(--navy);
+}
+
+.flip-back {
+    background: var(--navy);
+    color: var(--paper);
+    transform: rotateY(180deg);
+}
+
+.flip-quote {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4.5vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+}
+
+.flip-quote em {
+    color: #a83729;
+}
+
+.flip-back .flip-quote {
+    color: var(--pink);
+}
+
+.flip-hint {
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.flip-note {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+/* DICTIONARY */
+
+.dictionary-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    border-top: 1px solid var(--navy);
+    border-bottom: 1px solid var(--navy);
+}
+
+.word-list {
+    border-right: 1px solid var(--navy);
+}
+
+.word-button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 20px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--navy);
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 4vw, 48px);
+    text-align: left;
+    transition: background .25s, padding .25s;
+}
+
+.word-button:last-child {
+    border-bottom: 0;
+}
+
+.word-button.active {
+    background: var(--coral);
+    padding-left: 30px;
+}
+
+.word-button:hover {
+    background: var(--pink);
+}
+
+.word-button span {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}
+
+.word-detail {
+    padding: clamp(30px, 5vw, 65px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 440px;
+}
+
+.word-detail h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 52px);
+    margin: 25px 0;
+    line-height: 1.1;
+}
+
+.word-detail p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.word-example {
+    border-top: 1px solid var(--line);
+    padding-top: 25px;
+    margin-top: 30px;
+}
+
+.word-example strong {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    display: block;
+    margin-top: 10px;
+}
+
+.word-example mark {
+    color: var(--navy);
+    background: var(--pink);
+    padding: 0 3px;
+}
+
+/* CONSTRUCTOR */
+
+.editor {
+    background: var(--navy);
+    color: var(--paper);
+}
+
+.editor-grid {
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    gap: 65px;
+}
+
+.control-label {
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 16px;
+}
+
+.control-group {
+    margin-bottom: 30px;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.option {
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid #ffffff55;
+    padding: 12px 15px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.option:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+}
+
+.option.active {
+    background: var(--pink);
+    color: var(--navy);
+    border-color: var(--pink);
+}
+
+.editor-sheet {
+    background: var(--paper);
+    color: var(--navy);
+    padding: clamp(25px, 5vw, 55px);
+    position: relative;
+    min-height: 440px;
+    box-shadow: 12px 12px 0 var(--coral);
+}
+
+.editor-sheet::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14px;
+    border-top: 1px dashed var(--line);
+}
+
+.editor-phrase {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 65px);
+    letter-spacing: -.045em;
+    line-height: 1.12;
+    padding: 35px 0;
+    min-height: 160px;
+}
+
+.editor-phrase .modifier {
+    background: var(--pink);
+    transition: .3s;
+    padding: 0 4px;
+}
+
+.editor-phrase.edited .modifier {
+    text-decoration: line-through;
+    text-decoration-color: #a83729;
+    opacity: .45;
+}
+
+.editor-explanation {
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+    line-height: 1.65;
+    font-size: 15px;
+    min-height: 100px;
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primary-button {
+    background: var(--coral);
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: transform .2s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+    padding: 14px 20px;
+    font-size: 13px;
+}
+
+.copy-status {
+    min-height: 20px;
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+/* EDITORIAL EXAMPLES */
+
+.examples {
+    background: var(--paper);
+}
+
+.example-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    padding: 35px 0;
+    border-top: 1px solid var(--navy);
+}
+
+.example-row:last-child {
+    border-bottom: 1px solid var(--navy);
+}
+
+.example-number {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-style: italic;
+    color: #a83729;
+}
+
+.example-before,
+.example-after {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 3vw, 40px);
+    line-height: 1.2;
+}
+
+.example-before del {
+    text-decoration-color: #a83729;
+    color: #a83729;
+}
+
+.example-caption {
+    font-family: Arial, sans-serif;
+    display: block;
+    font-size: 10px;
+    letter-spacing: .13em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+}
+
+/* BROCHURE */
+
+.brochure-section {
+    background: var(--coral);
+}
+
+.brochure-intro {
+    max-width: 570px;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.brochure-stage {
+    perspective: 1800px;
+    padding: 20px 0 35px;
+}
+
+.brochure {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1000px;
+    margin: auto;
+    box-shadow: 0 25px 40px #20264b35;
+}
+
+.panel {
+    min-height: 470px;
+    padding: clamp(18px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 25px;
+    border-right: 1px solid #20264b30;
+    transform-origin: left center;
+}
+
+.panel:last-child {
+    border-right: 0;
+}
+
+.panel-navy {
+    background: var(--navy);
+    color: var(--paper);
+}
+
+.panel-paper {
+    background: var(--paper);
+    color: var(--navy);
+}
+
+.panel-pink {
+    background: var(--pink);
+    color: var(--navy);
+}
+
+.panel-coral {
+    background: var(--coral);
+    color: var(--navy);
+}
+
+.panel h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(29px, 4vw, 52px);
+    letter-spacing: -.05em;
+    line-height: 1;
+}
+
+.panel p {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.panel-number {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    line-height: 1;
+    font-style: italic;
+}
+
+.panel-symbol {
+    font-family: Georgia, serif;
+    font-size: 130px;
+    line-height: .7;
+    color: var(--pink);
+    text-align: center;
+}
+
+.brochure-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.brochure-controls button.active {
+    background: var(--navy);
+    color: var(--paper);
+}
+
+.brochure.hidden {
+    display: none;
+}
+
+.brochure.opening .panel {
+    animation: unfold .7s both;
+}
+
+.brochure.opening .panel:nth-child(2) {
+    animation-delay: .08s;
+}
+
+.brochure.opening .panel:nth-child(3) {
+    animation-delay: .16s;
+}
+
+@keyframes unfold {
+    from {
+        transform: rotateY(-65deg);
+        opacity: .2;
+    }
+    to {
+        transform: rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* RESEARCH */
+
+.research-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 60px;
+}
+
+.research-note {
+    border-left: 4px solid var(--coral);
+    padding: 10px 0 10px 25px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.research-method {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.research-method h3 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.research-method p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 70px 0 30px;
+}
+
+.footer-title {
+    font-family: Georgia, serif;
+    font-size: clamp(50px, 10vw, 140px);
+    line-height: .9;
+    letter-spacing: -.065em;
+    color: var(--pink);
+    font-style: italic;
+    margin-bottom: 45px;
+}
+
+.footer-info {
+    border-top: 1px solid #ffffff35;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* SCROLL ANIMATION */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in {
+    animation: fadeIn .35s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    .section {
+        padding: 70px 0;
+    }
+
+    nav {
+        min-height: 65px;
+        flex-wrap: wrap;
+        padding: 18px 0;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 40px;
+    }
+
+    .hero-grid,
+    .intro-grid,
+    .reading-grid,
+    .editor-grid,
+    .research-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: clamp(78px, 18vw, 140px);
+        margin: 45px 0 30px;
+    }
+
+    .hero-art {
+        min-height: 0;
+        padding: 10px 0 35px;
+    }
+
+    .hero-art svg {
+        max-width: 370px;
+    }
+
+    .hero-bottom {
+        margin-top: 25px;
+        font-size: 9px;
+        gap: 20px;
+    }
+
+    .dictionary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .word-list {
+        border-right: 0;
+        border-bottom: 1px solid var(--navy);
+    }
+
+    .word-button {
+        padding: 18px 12px;
+    }
+
+    .word-detail {
+        min-height: 0;
+        padding: 30px 15px;
+    }
+
+    .example-row {
+        grid-template-columns: 35px 1fr;
+        gap: 20px;
+    }
+
+    .example-after {
+        grid-column: 2;
+    }
+
+    .example-number {
+        font-size: 28px;
+    }
+
+    .brochure {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+    }
+
+    .panel {
+        min-height: 370px;
+        padding: 30px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .panel h3 {
+        font-size: 42px;
+    }
+
+    .footer-info {
+        flex-direction: column;
+    }
+
+    .editor-sheet {
+        box-shadow: 7px 7px 0 var(--coral);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header, main > section:not(#brochure),
+    .marquee, footer, .brochure-controls,
+    .brochure-section .section-index,
+    .brochure-section .section-title,
+    .brochure-intro {
+        display: none !important;
+    }
+
+    #brochure {
+        padding: 0;
+        background: white;
+    }
+
+    #brochure .container {
+        width: 100%;
+    }
+
+    .brochure-stage {
+        padding: 0;
+    }
+
+    .brochure, .brochure.hidden {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+        width: 100%;
+        max-width: none;
+        height: 190mm;
+    }
+
+    .brochure:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .panel {
+        min-height: 0;
+        padding: 10mm;
+        border-right: 1px dashed #888;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .panel h3 {
+        font-size: 30pt;
+    }
+
+    .panel p {
+        font-size: 11pt;
+    }
+
+    .js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    @page {
+        size: A4 landscape;
+        margin: 5mm;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a class="logo" href="#">между строк.</a>
+
+        <div class="nav-links">
+            <a href="#reading">Подтекст</a>
+            <a href="#dictionary">Словарь</a>
+            <a href="#editor">Конструктор</a>
+            <a href="#brochure">Буклет</a>
+            <a href="#research">Исследование</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+
+            <div>
+                <div class="eyebrow">
+                    Независимый проект о культуре речи
+                </div>
+
+                <h1>
+                    Между
+                    <em>строк.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Анатомия комплимента.
+                    О словах, которые звучат приятно,
+                    но иногда оставляют совсем другое впечатление.
+                </p>
+
+                <a href="#intro" class="hero-link">
+                    Читать между строк <span>↓</span>
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <svg viewBox="0 0 500 490"
+                     role="img"
+                     aria-label="Два пересекающихся речевых облака">
+
+                    <circle cx="250" cy="240" r="205"
+                        fill="none"
+                        stroke="#f5ede1"
+                        stroke-opacity=".18"
+                        stroke-dasharray="3 8"/>
+
+                    <g class="bubble-one">
+                        <path
+                            d="M42 75 H363 Q385 75 385 98
+                               V240 Q385 263 363 263
+                               H155 L85 320 L100 263
+                               H42 Q20 263 20 240
+                               V98 Q20 75 42 75Z"
+                            fill="#e8a9bd"/>
+
+                        <text x="62" y="145"
+                            font-family="Georgia"
+                            font-size="39"
+                            fill="#20264b">Ты так</text>
+
+                        <text x="62" y="195"
+                            font-family="Georgia"
+                            font-size="48"
+                            font-style="italic"
+                            fill="#20264b">прекрасна.</text>
+                    </g>
+
+                    <g class="bubble-two">
+                        <path
+                            d="M155 245 H447 Q469 245 469 267
+                               V382 Q469 404 447 404
+                               H407 L430 458 L350 404
+                               H155 Q133 404 133 382
+                               V267 Q133 245 155 245Z"
+                            fill="#ed644d"/>
+
+                        <text x="166" y="315"
+                            font-family="Georgia"
+                            font-size="35"
+                            fill="#20264b">На удивление.</text>
+
+                        <path d="M169 340 H425"
+                            stroke="#20264b"
+                            stroke-width="2"/>
+
+                        <text x="169" y="367"
+                            font-family="Arial"
+                            font-size="11"
+                            letter-spacing="3"
+                            fill="#20264b">ВТОРОЙ СМЫСЛ</text>
+                    </g>
+
+                    <g class="spark">
+                        <path
+                            d="M430 30
+                               Q434 71 475 75
+                               Q434 79 430 120
+                               Q426 79 385 75
+                               Q426 71 430 30Z"
+                            fill="#f5ede1"/>
+                    </g>
+
+                    <path d="M40 370 Q80 400 48 445"
+                        stroke="#e8a9bd"
+                        fill="none"
+                        stroke-width="2"/>
+
+                    <path d="M35 430 L48 445 L65 434"
+                        stroke="#e8a9bd"
+                        fill="none"
+                        stroke-width="2"/>
+                </svg>
+
+                <div class="hero-note">
+                    Рис. 01 — Два слоя высказывания
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>Русский язык и культура речи</span>
+            <span>Исследовательский проект / 2026</span>
+        </div>
+    </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        <span>
+            Слова имеют значение ✳
+            Смысл не всегда очевиден ✳
+            Читай между строк ✳
+        </span>
+        <span>
+            Слова имеют значение ✳
+            Смысл не всегда очевиден ✳
+            Читай между строк ✳
+        </span>
+    </div>
+</div>
+
+<section class="section" id="intro">
+    <div class="container reveal">
+
+        <div class="section-index">01 / О проекте</div>
+
+        <div class="intro-grid" style="margin-top:40px">
+
+            <p class="intro-statement">
+                Не каждый комплимент —
+                <em>только комплимент.</em>
+            </p>
+
+            <div class="body-text">
+                <p>
+                    Иногда за положительной оценкой скрывается
+                    сравнение, критика или обесценивание.
+                    При этом сама фраза может выглядеть
+                    совершенно безобидной.
+                </p>
+
+                <p>
+                    Наш проект посвящён языковым особенностям
+                    таких высказываний в социальных сетях.
+                    Мы рассматриваем не только то, что человек
+                    говорит, но и то, что его слова могут
+                    подразумевать.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section reading" id="reading">
+    <div class="container reveal">
+
+        <div class="section-index">02 / Двойное прочтение</div>
+
+        <h2 class="section-title">
+            У слов есть<br>
+            <i>второй слой.</i>
+        </h2>
+
+        <div class="reading-grid">
+
+            <div class="reading-description">
+                <p>
+                    Комплимент может содержать одновременно
+                    положительную оценку и неприятный подтекст.
+                    Иногда достаточно всего одного слова.
+                </p>
+
+                <p style="margin-top:20px">
+                    Нажмите на карточку, чтобы увидеть
+                    возможное второе прочтение.
+                </p>
+            </div>
+
+            <div>
+                <div class="flip-wrap">
+
+                    <button class="flip-card"
+                        id="flipCard"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Показать возможный подтекст">
+
+                        <div class="flip-face flip-front">
+                            <span class="eyebrow">
+                                Лицевая сторона / Похвала
+                            </span>
+
+                            <div class="flip-quote">
+                                Ты <em>на удивление</em>
+                                хорошо выглядишь.
+                            </div>
+
+                            <span class="flip-hint">
+                                Перевернуть карточку ↗
+                            </span>
+                        </div>
+
+                        <div class="flip-face flip-back">
+                            <span class="eyebrow">
+                                Оборотная сторона / Подтекст
+                            </span>
+
+                            <div class="flip-quote">
+                                Обычно я ожидаю,
+                                что ты выглядишь хуже.
+                            </div>
+
+                            <span class="flip-hint">
+                                Вернуться к фразе ↗
+                            </span>
+                        </div>
+
+                    </button>
+                </div>
+
+                <p class="flip-note">
+                    Это одна из возможных интерпретаций,
+                    а не доказательство намерений автора.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="dictionary">
+    <div class="container reveal">
+
+        <div class="section-index">03 / Словарь подтекста</div>
+
+        <h2 class="section-title">
+            Маленькие слова.<br>
+            <i>Большие смыслы.</i>
+        </h2>
+
+        <div class="dictionary-grid">
+
+            <div class="word-list">
+
+                <button class="word-button active"
+                    data-word="even"
+                    aria-pressed="true">
+                    даже <span>↗</span>
+                </button>
+
+                <button class="word-button"
+                    data-word="finally"
+                    aria-pressed="false">
+                    наконец-то <span>↗</span>
+                </button>
+
+                <button class="word-button"
+                    data-word="now"
+                    aria-pressed="false">
+                    теперь <span>↗</span>
+                </button>
+
+                <button class="word-button"
+                    data-word="surprise"
+                    aria-pressed="false">
+                    на удивление <span>↗</span>
+                </button>
+
+                <button class="word-button"
+                    data-word="compare"
+                    aria-pressed="false">
+                    для твоего... <span>↗</span>
+                </button>
+
+            </div>
+
+            <div class="word-detail"
+                id="wordDetail"
+                aria-live="polite">
+
+                <span class="eyebrow" id="wordType">
+                    Неожиданность
+                </span>
+
+                <h3 id="wordTitle">
+                    Похвала вопреки ожиданиям.
+                </h3>
+
+                <p id="wordDescription">
+                    Частица «даже» может подчёркивать
+                    неожиданность положительной оценки.
+                    В некоторых ситуациях она создаёт
+                    впечатление, что от человека
+                    ожидали меньшего.
+                </p>
+
+                <div class="word-example">
+                    <span class="eyebrow">Пример</span>
+
+                    <strong id="wordExample">
+                        Тебе <mark>даже</mark>
+                        короткие волосы идут.
+                    </strong>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="body-text" style="margin-top:25px">
+            Сами по себе эти слова не являются агрессивными.
+            Их значение зависит от контекста и отношений
+            между собеседниками.
+        </p>
+
+    </div>
+</section>
+
+<section class="section editor" id="editor">
+    <div class="container reveal">
+
+        <div class="section-index">04 / Речевая лаборатория</div>
+
+        <h2 class="section-title">
+            Собери.<br>
+            <i style="color:var(--pink)">Прочитай. Измени.</i>
+        </h2>
+
+        <div class="editor-grid">
+
+            <div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        01 — Основа комплимента
+                    </div>
+
+                    <div class="options" id="baseOptions">
+
+                        <button class="option active"
+                            data-base="0"
+                            aria-pressed="true">
+                            Внешность
+                        </button>
+
+                        <button class="option"
+                            data-base="1"
+                            aria-pressed="false">
+                            Способности
+                        </button>
+
+                        <button class="option"
+                            data-base="2"
+                            aria-pressed="false">
+                            Стиль
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">
+                        02 — Добавьте оттенок
+                    </div>
+
+                    <div class="options" id="modifierOptions">
+
+                        <button class="option active"
+                            data-modifier="0"
+                            aria-pressed="true">
+                            Без дополнений
+                        </button>
+
+                        <button class="option"
+                            data-modifier="1"
+                            aria-pressed="false">
+                            На удивление
+                        </button>
+
+                        <button class="option"
+                            data-modifier="2"
+                            aria-pressed="false">
+                            Наконец-то
+                        </button>
+
+                        <button class="option"
+                            data-modifier="3"
+                            aria-pressed="false">
+                            Теперь
+                        </button>
+
+                        <button class="option"
+                            data-modifier="4"
+                            aria-pressed="false">
+                            Действительно
+                        </button>
+
+                    </div>
+                </div>
+
+                <p style="font-size:15px;line-height:1.7">
+                    Попробуйте разные сочетания.
+                    Обратите внимание, как дополнительное
+                    слово влияет на смысл всей фразы.
+                </p>
+
+            </div>
+
+            <div class="editor-sheet">
+
+                <div class="eyebrow">
+                    Лист речевого редактирования
+                </div>
+
+                <div class="editor-phrase"
+                    id="editorPhrase"
+                    aria-live="polite">
+                    Ты хорошо выглядишь.
+                </div>
+
+                <div class="editor-explanation"
+                    id="editorExplanation">
+                    Прямая положительная оценка.
+                    В формулировке нет явного сравнения
+                    или указания на прежние недостатки.
+                </div>
+
+                <div class="editor-actions">
+
+                    <button class="primary-button"
+                        id="editButton"
+                        type="button">
+                        Убрать дополнение
+                    </button>
+
+                    <button class="secondary-button"
+                        id="copyButton"
+                        type="button">
+                        Копировать фразу
+                    </button>
+
+                </div>
+
+                <div class="copy-status"
+                    id="copyStatus"
+                    role="status">
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section examples">
+    <div class="container reveal">
+
+        <div class="section-index">05 / Редакторская правка</div>
+
+        <h2 class="section-title">
+            Можно сказать<br>
+            <i>иначе.</i>
+        </h2>
+
+        <div class="example-row">
+
+            <span class="example-number">01</span>
+
+            <div class="example-before">
+                <span class="example-caption">До</span>
+                Ты <del>на удивление</del>
+                хорошо выглядишь.
+            </div>
+
+            <div class="example-after">
+                <span class="example-caption">После</span>
+                Ты прекрасно выглядишь!
+            </div>
+
+        </div>
+
+        <div class="example-row">
+
+            <span class="example-number">02</span>
+
+            <div class="example-before">
+                <span class="example-caption">До</span>
+                <del>Не ожидала, что</del>
+                у тебя так хорошо получится.
+            </div>
+
+            <div class="example-after">
+                <span class="example-caption">После</span>
+                У тебя здорово получилось!
+            </div>
+
+        </div>
+
+        <div class="example-row">
+
+            <span class="example-number">03</span>
+
+            <div class="example-before">
+                <span class="example-caption">До</span>
+                <del>Наконец-то</del>
+                ты нашла свой стиль.
+            </div>
+
+            <div class="example-after">
+                <span class="example-caption">После</span>
+                Мне очень нравится твой стиль.
+            </div>
+
+        </div>
+
+        <div class="example-row">
+
+            <span class="example-number">04</span>
+
+            <div class="example-before">
+                <span class="example-caption">До</span>
+                Ты красивее,
+                <del>когда не красишься.</del>
+            </div>
+
+            <div class="example-after">
+                <span class="example-caption">После</span>
+                Ты очень красивая.
+            </div>
+
+        </div>
+
+        <p class="body-text" style="margin-top:30px">
+            Задача редактирования — сохранить положительную
+            оценку, не добавляя нежелательных сравнений
+            и предположений о человеке.
+        </p>
+
+    </div>
+</section>
+
+<section class="section brochure-section" id="brochure">
+    <div class="container reveal">
+
+        <div class="section-index">06 / Печатное издание</div>
+
+        <h2 class="section-title">
+            Между строк.<br>
+            <i>На бумаге.</i>
+        </h2>
+
+        <p class="brochure-intro">
+            Карманный справочник о языке комплиментов.
+            Шесть страниц о том, как замечать подтекст
+            и выражать положительную оценку без
+            нежелательных смыслов.
+        </p>
+
+        <div class="brochure-stage">
+
+            <div class="brochure" id="outside">
+
+                <article class="panel panel-paper">
+
+                    <span class="eyebrow">
+                        Перед тем как сказать
+                    </span>
+
+                    <h3>Проверь свою фразу.</h3>
+
+                    <p>
+                        Есть ли в ней сравнение?<br><br>
+                        Не обесценивает ли она прошлые
+                        достижения человека?<br><br>
+                        Можно ли выразить похвалу проще?
+                    </p>
+
+                    <span class="eyebrow">
+                        Культура речи
+                    </span>
+
+                </article>
+
+                <article class="panel panel-pink">
+
+                    <span class="eyebrow">
+                        О проекте
+                    </span>
+
+                    <h3>
+                        Смысл больше слова.
+                    </h3>
+
+                    <p>
+                        Учебный исследовательский проект
+                        о комплиментах и скрытых негативных
+                        смыслах в социальных сетях.
+                    </p>
+
+                    <p>
+                        РАНХиГС<br>
+                        Русский язык и культура речи<br>
+                        2026
+                    </p>
+
+                </article>
+
+                <article class="panel panel-navy">
+
+                    <span class="eyebrow">
+                        Просветительское издание / 01
+                    </span>
+
+                    <div class="panel-symbol">«»</div>
+
+                    <h3 style="color:var(--pink)">
+                        Между<br>
+                        строк.
+                    </h3>
+
+                    <p>
+                        Анатомия комплимента
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="brochure hidden" id="inside">
+
+                <article class="panel panel-coral">
+
+                    <div class="panel-number">01</div>
+
+                    <h3>Замечай.</h3>
+
+                    <p>
+                        «Даже», «теперь», «на удивление» —
+                        небольшие языковые элементы могут
+                        менять оттенок положительной оценки.
+                    </p>
+
+                    <p>
+                        Обращай внимание не только
+                        на похвалу, но и на то,
+                        что она подразумевает.
+                    </p>
+
+                </article>
+
+                <article class="panel panel-navy">
+
+                    <div class="panel-number"
+                        style="color:var(--pink)">02</div>
+
+                    <h3>Разбирай.</h3>
+
+                    <p>
+                        «Ты на удивление хорошо выглядишь».
+                    </p>
+
+                    <p>
+                        Положительная оценка сопровождается
+                        оттенком неожиданности.
+                        Это может восприниматься как
+                        указание на заниженные ожидания.
+                    </p>
+
+                    <p>
+                        Контекст важнее отдельного слова.
+                    </p>
+
+                </article>
+
+                <article class="panel panel-paper">
+
+                    <div class="panel-number">03</div>
+
+                    <h3>Меняй.</h3>
+
+                    <p>
+                        Вместо «Не ожидала, что у тебя
+                        получится» можно сказать:
+                    </p>
+
+                    <h3 style="font-size:32px">
+                        «У тебя здорово получилось!»
+                    </h3>
+
+                    <p>
+                        Сохраняй похвалу.
+                        Убирай нежелательные сравнения.
+                    </p>
+
+                </article>
+
+            </div>
+        </div>
+
+        <div class="brochure-controls">
+
+            <button class="secondary-button active"
+                data-side="outside"
+                aria-pressed="true">
+                Внешняя сторона
+            </button>
+
+            <button class="secondary-button"
+                data-side="inside"
+                aria-pressed="false">
+                Раскрыть буклет
+            </button>
+
+            <button class="secondary-button"
+                id="printButton">
+                Печать / PDF ↗
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="research">
+    <div class="container reveal">
+
+        <div class="section-index">07 / Исследование</div>
+
+        <h2 class="section-title">
+            От слов<br>
+            <i>к исследованию.</i>
+        </h2>
+
+        <div class="research-grid">
+
+            <div>
+                <div class="research-note">
+                    Какие языковые особенности комплиментов
+                    в социальных сетях способствуют их
+                    восприятию как скрытой агрессии?
+                </div>
+
+                <p class="body-text" style="margin-top:25px">
+                    Этот вопрос лежит в основе
+                    нашего исследовательского проекта.
+                </p>
+            </div>
+
+            <div>
+
+                <div class="research-method">
+                    <h3>Анкетирование</h3>
+                    <p>
+                        Изучение восприятия положительных
+                        и двусмысленных комментариев
+                        пользователями социальных сетей.
+                    </p>
+                </div>
+
+                <div class="research-method">
+                    <h3>Лингвистический анализ</h3>
+                    <p>
+                        Выделение языковых конструкций,
+                        способных создавать дополнительный
+                        негативный подтекст.
+                    </p>
+                </div>
+
+                <div class="research-method">
+                    <h3>Сопоставление</h3>
+                    <p>
+                        Сравнение предполагаемых смыслов
+                        высказываний с оценками
+                        участников анкетирования.
+                    </p>
+                </div>
+
+                <div class="research-method">
+                    <h3>Результаты</h3>
+                    <p>
+                        Раздел будет дополнен после
+                        завершения сбора и обработки
+                        ответов участников исследования.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <div class="footer-title">
+            Читай между строк.
+        </div>
+
+        <div class="footer-info">
+
+            <div>
+                Между строк — Анатомия комплимента<br>
+                Проект по русскому языку и культуре речи
+            </div>
+
+            <div>
+                РАНХиГС<br>
+                2026
+            </div>
+
+            <a href="#">Наверх ↑</a>
+
+        </div>
+    </div>
+</footer>
+
+<script>
+
+/* FLIP CARD */
+
+const flipCard = document.getElementById('flipCard');
+
+flipCard.addEventListener('click', () => {
+    const flipped = flipCard.classList.toggle('flipped');
+
+    flipCard.setAttribute(
+        'aria-pressed',
+        String(flipped)
+    );
+
+    flipCard.setAttribute(
+        'aria-label',
+        flipped
+            ? 'Вернуться к комплименту'
+            : 'Показать возможный подтекст'
+    );
+});
+
+
+/* DICTIONARY */
+
+const dictionary = {
+
+    even: {
+        type: 'Неожиданность',
+        title: 'Похвала вопреки ожиданиям.',
+        description:
+            'Частица «даже» может подчёркивать неожиданность положительной оценки. В некоторых ситуациях она создаёт впечатление, что от человека ожидали меньшего.',
+        example:
+            'Тебе <mark>даже</mark> короткие волосы идут.'
+    },
+
+    finally: {
+        type: 'Оценка прошлого',
+        title: 'Хорошо сейчас. А раньше?',
+        description:
+            'Слово «наконец-то» обозначает завершение ожидания. В комплименте оно может подразумевать, что предыдущие действия или результаты человека не устраивали собеседника.',
+        example:
+            '<mark>Наконец-то</mark> ты нашла свой стиль.'
+    },
+
+    now: {
+        type: 'Противопоставление',
+        title: 'Настоящее против прошлого.',
+        description:
+            'Слово «теперь» обозначает изменение состояния. При оценке внешности или способностей оно может создавать контраст между нынешними и прежними качествами человека.',
+        example:
+            'Ты похудела, <mark>теперь</mark> вообще красотка!'
+    },
+
+    surprise: {
+        type: 'Заниженные ожидания',
+        title: 'Почему это удивительно?',
+        description:
+            'Выражение «на удивление» показывает несоответствие результата ожиданиям. Если ожидания были низкими, похвала может одновременно восприниматься как обесценивание.',
+        example:
+            'Ты <mark>на удивление</mark> хорошо справилась.'
+    },
+
+    compare: {
+        type: 'Ограниченная оценка',
+        title: 'Похвала с оговоркой.',
+        description:
+            'Конструкция «для твоего возраста» или «для человека без опыта» ограничивает положительную оценку определённой категорией. В зависимости от ситуации это может звучать как поддержка или снисходительность.',
+        example:
+            '<mark>Для человека без опыта</mark> ты отлично справилась.'
+    }
+};
+
+const wordButtons =
+    document.querySelectorAll('.word-button');
+
+wordButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const data = dictionary[button.dataset.word];
+
+        if (!data) return;
+
+        wordButtons.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+
+        document.getElementById('wordType')
+            .textContent = data.type;
+
+        document.getElementById('wordTitle')
+            .textContent = data.title;
+
+        document.getElementById('wordDescription')
+            .textContent = data.description;
+
+        document.getElementById('wordExample')
+            .innerHTML = data.example;
+
+        const detail =
+            document.getElementById('wordDetail');
+
+        detail.classList.remove('fade-in');
+        void detail.offsetWidth;
+        detail.classList.add('fade-in');
+
+    });
+});
+
+
+/* COMPLIMENT EDITOR */
+
+const bases = [
+    {
+        start: 'Ты',
+        end: 'хорошо выглядишь.'
+    },
+    {
+        start: 'Ты',
+        end: 'отлично справляешься.'
+    },
+    {
+        start: 'Ты',
+        end: 'красиво одеваешься.'
+    }
+];
+
+const modifiers = [
+    {
+        text: '',
+        explanation:
+            'Прямая положительная оценка. В формулировке нет явного сравнения или указания на прежние недостатки.'
+    },
+    {
+        text: 'на удивление',
+        explanation:
+            'Появляется оттенок неожиданности. Собеседник может предположить, что от него ожидали менее положительного результата.'
+    },
+    {
+        text: 'наконец-то',
+        explanation:
+            'Положительная оценка связывается с завершением ожидания. Может возникнуть впечатление, что раньше результат не устраивал автора.'
+    },
+    {
+        text: 'теперь',
+        explanation:
+            'Возникает противопоставление настоящего и прошлого. В некоторых ситуациях это может подразумевать отрицательную оценку прежнего состояния.'
+    },
+    {
+        text: 'действительно',
+        explanation:
+            'Слово усиливает положительную оценку. В зависимости от контекста оно может выражать искреннее подтверждение или подразумевать предшествующее сомнение.'
+    }
+];
+
+let currentBase = 0;
+let currentModifier = 0;
+let isEdited = false;
+
+const phraseElement =
+    document.getElementById('editorPhrase');
+
+const explanationElement =
+    document.getElementById('editorExplanation');
+
+const editButton =
+    document.getElementById('editButton');
+
+const copyStatus =
+    document.getElementById('copyStatus');
+
+function renderEditor() {
+
+    const base = bases[currentBase];
+    const modifier = modifiers[currentModifier];
+
+    const highlighted = modifier.text
+        ? ' <span class="modifier">' +
+          modifier.text +
+          '</span>'
+        : '';
+
+    phraseElement.innerHTML =
+        base.start + highlighted + ' ' + base.end;
+
+    phraseElement.classList.toggle(
+        'edited',
+        isEdited
+    );
+
+    explanationElement.textContent = isEdited
+        ? 'Дополнительный оттенок убран. Положительная оценка сохраняется: «' +
+          base.start + ' ' + base.end + '»'
+        : modifier.explanation;
+
+    editButton.textContent = isEdited
+        ? 'Вернуть дополнение'
+        : 'Убрать дополнение';
+
+    editButton.disabled = currentModifier === 0;
+
+    editButton.style.opacity =
+        currentModifier === 0 ? '.45' : '1';
+
+    copyStatus.textContent = '';
+
+    phraseElement.classList.remove('fade-in');
+    void phraseElement.offsetWidth;
+    phraseElement.classList.add('fade-in');
+}
+
+function activateOption(button, selector) {
+
+    document.querySelectorAll(selector)
+        .forEach(item => {
+
+            item.classList.remove('active');
+            item.setAttribute(
+                'aria-pressed',
+                'false'
+            );
+
+        });
+
+    button.classList.add('active');
+    button.setAttribute('aria-pressed', 'true');
+}
+
+document.querySelectorAll('[data-base]')
+    .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            currentBase =
+                Number(button.dataset.base);
+
+            isEdited = false;
+
+            activateOption(
+                button,
+                '[data-base]'
+            );
+
+            renderEditor();
+        });
+    });
+
+document.querySelectorAll('[data-modifier]')
+    .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            currentModifier =
+                Number(button.dataset.modifier);
+
+            isEdited = false;
+
+            activateOption(
+                button,
+                '[data-modifier]'
+            );
+
+            renderEditor();
+        });
+    });
+
+editButton.addEventListener('click', () => {
+
+    if (currentModifier === 0) return;
+
+    isEdited = !isEdited;
+    renderEditor();
+});
+
+document.getElementById('copyButton')
+    .addEventListener('click', async () => {
+
+        const base = bases[currentBase];
+
+        const modifier = isEdited
+            ? ''
+            : modifiers[currentModifier].text;
+
+        const text = [
+            base.start,
+            modifier,
+            base.end
+        ].filter(Boolean).join(' ');
+
+        try {
+
+            await navigator.clipboard.writeText(text);
+
+            copyStatus.textContent =
+                'Фраза скопирована.';
+
+        } catch (error) {
+
+            const field =
+                document.createElement('textarea');
+
+            field.value = text;
+            field.style.position = 'fixed';
+            field.style.left = '-9999px';
+
+            document.body.appendChild(field);
+            field.select();
+
+            let copied = false;
+
+            try {
+                copied =
+                    document.execCommand('copy');
+            } catch (e) {}
+
+            field.remove();
+
+            copyStatus.textContent = copied
+                ? 'Фраза скопирована.'
+                : 'Скопируйте фразу вручную: ' + text;
+        }
+    });
+
+renderEditor();
+
+
+/* BROCHURE */
+
+const brochureButtons =
+    document.querySelectorAll('[data-side]');
+
+brochureButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const side = button.dataset.side;
+
+        document.querySelectorAll('.brochure')
+            .forEach(brochure => {
+
+                brochure.classList.add('hidden');
+                brochure.classList.remove('opening');
+
+            });
+
+        const selected =
+            document.getElementById(side);
+
+        selected.classList.remove('hidden');
+
+        void selected.offsetWidth;
+
+        selected.classList.add('opening');
+
+        activateOption(button, '[data-side]');
+
+    });
+});
+
+document.getElementById('printButton')
+    .addEventListener('click', () => {
+
+        window.print();
+
+    });
+
+
+/* SCROLL REVEAL */
+
+if ('IntersectionObserver' in window) {
+
+    const observer = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'visible'
+                    );
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: .08
+        }
+    );
+
+    document.documentElement.classList.add('js');
+
+    document.querySelectorAll('.reveal')
+        .forEach(element => {
+
+            observer.observe(element);
+
+        });
+}
+
+</script>
+
+</body>
+</html>
