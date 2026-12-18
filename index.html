@@ -3,8 +3,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Между строк — исследование общения</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Между строк</title>
 <style>
 :root{
 --blue:#2449e8;
@@ -20,13 +20,12 @@ font:15px/1.55 Arial,Helvetica,sans-serif;
 color:var(--text);
 background:var(--bg);
 }
-button,textarea{font:inherit}
-button{cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible,textarea:focus-visible{
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:.18s}
+button:focus-visible,input:focus-visible,textarea:focus-visible{
 outline:2px solid var(--blue);
-outline-offset:3px;
+outline-offset:3px
 }
-button{transition:background .18s,color .18s}
 header{
 height:68px;
 background:white;
@@ -37,7 +36,7 @@ justify-content:space-between;
 padding:0 5%;
 position:sticky;
 top:0;
-z-index:20;
+z-index:20
 }
 .brand{
 display:flex;
@@ -45,21 +44,16 @@ align-items:center;
 gap:12px;
 font-size:20px;
 font-weight:700;
-letter-spacing:-.8px;
+letter-spacing:-.8px
 }
 .logo{
-width:34px;
-height:34px;
-display:grid;
-place-items:center;
+width:34px;height:34px;
+display:grid;place-items:center;
 background:var(--blue);
-color:white;
-border-radius:8px;
-font-size:22px;
+color:white;border-radius:8px
 }
-.meta{
-font-size:12px;
-color:var(--muted);
+.meta,.note{
+font-size:12px;color:var(--muted)
 }
 .layout{
 display:grid;
@@ -68,51 +62,40 @@ gap:28px;
 max-width:1240px;
 margin:auto;
 padding:32px 20px;
-align-items:start;
+align-items:start
 }
-.sidebar{
-position:sticky;
-top:100px;
+.sidebar,.aside{
+position:sticky;top:100px
 }
 .nav{
-display:flex;
-align-items:center;
-gap:12px;
-border:0;
-background:none;
-width:100%;
-text-align:left;
-padding:13px;
-border-radius:7px;
-margin:4px 0;
+display:flex;align-items:center;
+gap:12px;border:0;background:none;
+width:100%;text-align:left;
+padding:13px;border-radius:7px;
+margin:4px 0
 }
 .nav svg{
-width:21px;
-height:21px;
-fill:none;
-stroke:currentColor;
+width:21px;height:21px;
+fill:none;stroke:currentColor;
 stroke-width:1.7;
 stroke-linecap:round;
-stroke-linejoin:round;
-flex-shrink:0;
+stroke-linejoin:round
 }
 .nav:hover{background:#e9ebf0}
 .nav.active{
 color:var(--blue);
 background:#e8edff;
-font-weight:600;
+font-weight:600
 }
 .sidebar-foot{
 margin-top:36px;
 padding:16px 12px;
-border-top:1px solid var(--line);
-font-size:12px;
-color:var(--muted);
+border-top:1px solid var(--line)
 }
 .view{display:none}
 .view.active{
 display:block;
-animation:enter .25s ease;
+animation:enter .25s ease
 }
 @keyframes enter{
 from{opacity:0;transform:translateY(5px)}
@@ -123,146 +106,133 @@ h1{
 font-size:27px;
 letter-spacing:-.8px;
 line-height:1.2;
-margin-bottom:9px;
+margin-bottom:9px
 }
 h2{font-size:19px}
 h3{font-size:15px}
 .description{
 color:var(--muted);
 font-size:14px;
-margin-bottom:24px;
+margin-bottom:24px
 }
 .card{
 background:white;
 border:1px solid var(--line);
 border-radius:10px;
 margin-bottom:16px;
-padding:22px;
+padding:22px
 }
 .person{
 display:flex;
 align-items:center;
-gap:11px;
+gap:11px
 }
 .avatar{
-width:38px;
-height:38px;
+width:38px;height:38px;
 border-radius:50%;
-display:grid;
-place-items:center;
+display:grid;place-items:center;
 font-weight:600;
 font-size:14px;
-flex-shrink:0;
+flex-shrink:0
 }
 .name{font-size:14px;font-weight:600}
 .time{font-size:12px;color:var(--muted)}
-.post-text{
-margin:18px 0;
-font-size:16px;
-}
-.context{
-background:#f4f5f7;
-padding:13px 15px;
-border-radius:6px;
-font-size:13px;
-color:#5c616c;
-margin-bottom:18px;
-}
+.post-text{margin:18px 0;font-size:16px}
 .comment{
 border-top:1px solid var(--line);
 padding-top:17px;
 display:flex;
 align-items:flex-start;
-gap:10px;
+gap:10px
 }
 .comment-body{flex:1;min-width:0}
-.comment-text{margin:5px 0 12px}
+.comment-text{margin:5px 0 16px}
 .link-button{
-padding:0;
-border:0;
-background:none;
-color:var(--blue);
-font-size:13px;
-font-weight:600;
+padding:0;border:0;
+background:none;color:var(--blue);
+font-size:13px;font-weight:600
 }
 .link-button:hover{text-decoration:underline}
 .analysis{
 background:#f0f3ff;
 border-left:3px solid var(--blue);
-padding:16px;
-margin-top:15px;
+padding:16px;margin-top:15px;
 font-size:14px;
+animation:enter .25s ease
 }
-.analysis[hidden]{display:none}
 .analysis p+p{margin-top:10px}
 mark{
 background:#dce4ff;
 color:#1936ae;
 padding:2px 3px;
-border-radius:3px;
-}
-.aside{
-position:sticky;
-top:100px;
+border-radius:3px
 }
 .aside .card{padding:18px}
 .aside h3{margin-bottom:12px}
-.aside p{
-font-size:13px;
-color:#666c78;
-}
+.aside p{font-size:13px;color:#666c78}
 .tag{
 display:inline-block;
 font-size:12px;
 padding:5px 9px;
 background:#eef1f6;
 border-radius:4px;
-margin:3px 2px;
+margin:3px 2px
 }
 .progress{
-height:4px;
-background:#e9ebf0;
+height:4px;background:#e9ebf0;
 border-radius:4px;
-margin:12px 0;
-overflow:hidden;
+margin:12px 0;overflow:hidden
 }
 .progress div{
-height:100%;
-width:0;
+height:100%;width:0;
 background:var(--blue);
-transition:width .4s ease;
+transition:width .4s ease
 }
-.filters{
+.filters,.actions{
 display:flex;
-gap:7px;
-flex-wrap:wrap;
-margin-bottom:20px;
+gap:7px;flex-wrap:wrap;
+margin-bottom:20px
 }
-.chip{
+.actions{margin:15px 0 0}
+.chip,.secondary,.choice{
 border:1px solid var(--line);
 background:white;
 border-radius:6px;
-padding:7px 12px;
-font-size:13px;
+padding:8px 12px;
+font-size:13px
 }
-.chip.active{
-background:var(--blue);
-border-color:var(--blue);
-color:white;
+.chip.active,.choice.selected{
+background:#e8edff;
+border-color:#b4c2ff;
+color:var(--blue)
+}
+.choice:hover,.secondary:hover{
+background:#f0f2f7
+}
+.choice:disabled{cursor:default}
+.question{
+font-size:12px;
+color:var(--muted);
+margin:10px 0
+}
+.choices{
+display:flex;
+gap:6px;
+flex-wrap:wrap
 }
 .chat-header{
 display:flex;
 align-items:center;
 gap:12px;
 padding-bottom:18px;
-border-bottom:1px solid var(--line);
+border-bottom:1px solid var(--line)
 }
 .messages{
-min-height:260px;
+min-height:220px;
 padding:25px 0;
 display:flex;
 flex-direction:column;
-gap:13px;
+gap:13px
 }
 .message{
 padding:12px 15px;
@@ -271,83 +241,64 @@ max-width:85%;
 background:#eef0f4;
 align-self:flex-start;
 font-size:14px;
+animation:enter .3s ease
 }
 .message.mine{
 align-self:flex-end;
 background:var(--blue);
-color:white;
+color:white
 }
 .chat-time{
 font-size:11px;
 color:var(--muted);
-text-align:center;
+text-align:center
 }
 .result{
 padding:16px;
 background:#f4f5f7;
 border-radius:6px;
 font-size:14px;
-margin-top:18px;
+margin-top:18px
 }
 .field-label{
 display:block;
 font-size:13px;
 font-weight:600;
-margin:18px 0 8px;
+margin:18px 0 8px
 }
-textarea{
+textarea,input{
 width:100%;
-min-height:125px;
 border:1px solid #d5d8df;
 border-radius:7px;
 padding:13px;
-resize:vertical;
-background:white;
-color:var(--text);
+background:white
+}
+textarea{
+min-height:110px;
+resize:vertical
 }
 .primary{
-border:0;
-border-radius:6px;
+border:0;border-radius:6px;
 background:var(--blue);
-color:white;
-padding:11px 17px;
-font-weight:600;
-font-size:14px;
+color:white;padding:11px 17px;
+font-weight:600;font-size:14px
 }
 .primary:hover{background:#1838c4}
-.secondary{
-border:1px solid var(--line);
-background:white;
-border-radius:6px;
-padding:10px 15px;
-font-size:13px;
-}
-.secondary:hover{background:#f0f2f7}
-.actions{
-display:flex;
-flex-wrap:wrap;
-gap:9px;
-margin-top:15px;
-}
 .counter{
 font-size:12px;
 color:var(--muted);
-text-align:right;
+text-align:right
 }
 .output-text{
 font-size:19px;
 line-height:1.6;
 overflow-wrap:anywhere;
-white-space:pre-wrap;
+white-space:pre-wrap
 }
-.note{
-font-size:12px;
-color:var(--muted);
-margin-top:15px;
-}
+.note{margin-top:15px}
 .dictionary-row{
 padding:15px 0;
-border-bottom:1px solid var(--line);
+border-bottom:1px solid var(--line)
 }
 .dictionary-row:last-child{border:0}
 .dictionary-row button{
@@ -356,46 +307,33 @@ display:flex;
 justify-content:space-between;
 text-align:left;
 background:none;
-border:0;
-padding:0;
-font-weight:600;
+border:0;padding:0;
+font-weight:600
 }
 .dictionary-row p{
 margin-top:12px;
-font-size:14px;
-color:#666c78;
+font-size:14px;color:#666c78
 }
 .rewrite{
-font-size:19px;
-padding:18px 0;
-line-height:1.5;
-}
-.stat-empty{
-padding:35px 15px;
-text-align:center;
-border:1px dashed #cbd0db;
-border-radius:7px;
-color:var(--muted);
-font-size:14px;
-margin-top:18px;
+font-size:17px;
+padding:12px 0;
+line-height:1.5
 }
 .toast{
 position:fixed;
-bottom:24px;
-left:50%;
+bottom:24px;left:50%;
 transform:translateX(-50%);
 background:#252733;
 color:white;
 padding:12px 20px;
 border-radius:6px;
-font-size:13px;
-z-index:50;
+font-size:13px;z-index:50
 }
-.toast[hidden]{display:none}
+[hidden]{display:none!important}
 @media(max-width:1050px){
 .layout{
 grid-template-columns:185px minmax(0,650px);
-justify-content:center;
+justify-content:center
 }
 .aside{display:none}
 }
@@ -406,36 +344,27 @@ header .meta{font-size:10px}
 .layout{display:block;padding:16px 12px 100px}
 .sidebar{
 position:fixed;
-bottom:0;
-top:auto;
-left:0;
-right:0;
-display:flex;
-background:white;
+bottom:0;top:auto;left:0;right:0;
+display:flex;background:white;
 border-top:1px solid var(--line);
 z-index:30;
-padding:5px 3px max(5px,env(safe-area-inset-bottom));
+padding:5px 3px max(5px,env(safe-area-inset-bottom))
 }
 .nav{
-flex:1;
-flex-direction:column;
-justify-content:center;
-gap:4px;
-font-size:10px;
-padding:8px 2px;
-margin:0;
+flex:1;flex-direction:column;
+justify-content:center;gap:4px;
+font-size:11px;padding:8px 2px;margin:0
 }
-.nav svg{width:21px;height:21px}
 .sidebar-foot{display:none}
 .card{padding:17px}
 h1{font-size:24px}
+.toast{bottom:85px;width:max-content;max-width:90%}
 }
 @media(prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -480,17 +409,11 @@ h1{font-size:24px}
 Словарь
 </button>
 
-<button class="nav" data-view="research">
-<svg viewBox="0 0 24 24">
-<path d="M4 3v17h17M8 16v-5M13 16V6M18 16V9"/>
-</svg>
-Исследование
-</button>
-
-<div class="sidebar-foot">
+<div class="sidebar-foot meta">
 Учебный проект<br>
 Русский язык и культура речи
 </div>
+
 </aside>
 
 <main>
@@ -499,51 +422,57 @@ h1{font-size:24px}
 
 <h1>Лента комментариев</h1>
 <p class="description">
-Что скрывается за привычными словами?
+Как бы ты воспринял этот комментарий?
 </p>
 
-<div class="filters" id="filters">
+<div class="filters">
 <button class="chip active" data-filter="all">Все</button>
 <button class="chip" data-filter="appearance">Внешность</button>
 <button class="chip" data-filter="skills">Способности</button>
 <button class="chip" data-filter="style">Стиль</button>
 </div>
 
+<p class="meta" id="mobileProgress" style="margin-bottom:15px"></p>
+
 <div id="posts"></div>
 
 <p class="note">
-Все публикации и имена вымышлены. Примеры созданы для лингвистического анализа.
+Имена и публикации вымышлены. Примеры предназначены для лингвистического анализа.
 </p>
 </div>
 
 <div class="view" id="chat">
 
-<h1>Одна фраза. Два контекста.</h1>
+<h1>Диалоги</h1>
 <p class="description">
-Посмотри, как ситуация меняет восприятие сообщения.
+Одна фраза может восприниматься по-разному. Выбери свою реакцию.
 </p>
 
-<div class="filters" id="chatFilters">
-<button class="chip active" data-chat="0">Ситуация 1</button>
-<button class="chip" data-chat="1">Ситуация 2</button>
-</div>
+<div class="filters" id="chatFilters"></div>
 
 <div class="card">
+
 <div class="chat-header">
-<div class="avatar" style="background:#e1e8ff;color:#2449e8">А</div>
+<div class="avatar" id="chatAvatar" style="background:#e1e8ff;color:#2449e8">А</div>
 <div>
-<div class="name">Аня</div>
-<div class="time">Учебный диалог</div>
+<div class="name" id="chatName"></div>
+<div class="time" id="chatContext"></div>
 </div>
 </div>
 
 <div class="messages" id="messages"></div>
 
-<button class="primary" id="contextButton">
-Разобрать контекст
-</button>
+<p class="question" id="replyQuestion">Что ты ответишь?</p>
+
+<div class="choices" id="replies"></div>
 
 <div class="result" id="contextResult" hidden></div>
+
+<div class="actions">
+<button class="secondary" id="restartChat">Начать заново</button>
+<button class="primary" id="nextChat">Следующая ситуация</button>
+</div>
+
 </div>
 </div>
 
@@ -551,7 +480,7 @@ h1{font-size:24px}
 
 <h1>Редактор сообщений</h1>
 <p class="description">
-Найди языковые маркеры и попробуй изменить формулировку.
+Проверь формулировку перед отправкой.
 </p>
 
 <div class="card">
@@ -570,16 +499,17 @@ h1{font-size:24px}
 </div>
 
 <div id="analysisResult" hidden>
+
 <div class="result">
 <div class="output-text" id="highlighted"></div>
 <div id="markerNotes"></div>
 </div>
 
 <label class="field-label" for="rewriteInput">
-Попробуй переформулировать
+Новая формулировка
 </label>
 
-<textarea id="rewriteInput" maxlength="500" placeholder="Новая версия сообщения"></textarea>
+<textarea id="rewriteInput" maxlength="500" placeholder="Попробуй сказать иначе..."></textarea>
 
 <div class="actions">
 <button class="primary" id="compare">Сравнить</button>
@@ -587,11 +517,13 @@ h1{font-size:24px}
 </div>
 
 <div class="result" id="compareResult" hidden></div>
+
 </div>
 
 <p class="note">
-Инструмент ищет языковые маркеры по словарю. Он не определяет намерения человека и не ставит диагноз высказыванию.
+Редактор ищет известные языковые конструкции. Он не определяет намерения человека и не оценивает уровень агрессии.
 </p>
+
 </div>
 
 <div class="card">
@@ -605,53 +537,12 @@ h1{font-size:24px}
 
 <h1>Словарь подтекста</h1>
 <p class="description">
-Языковые конструкции и их возможные значения.
+Почему некоторые слова меняют восприятие похвалы?
 </p>
+
+<input type="search" id="search" placeholder="Найти слово или выражение" aria-label="Поиск по словарю" style="margin-bottom:16px">
 
 <div class="card" id="dictionaryList"></div>
-
-</div>
-
-<div class="view" id="research">
-
-<h1>Об исследовании</h1>
-<p class="description">
-Комплимент как элемент скрытой агрессии в социальных сетях.
-</p>
-
-<div class="card">
-<h2>Исследовательский вопрос</h2>
-<p style="margin-top:12px">
-Какие языковые особенности комплиментов способствуют их восприятию как скрытой агрессии?
-</p>
-</div>
-
-<div class="card">
-<h2>Методы исследования</h2>
-<p style="margin-top:14px">
-01. Анкетирование пользователей социальных сетей.
-</p>
-<p style="margin-top:14px">
-02. Лингвистический анализ двусмысленных высказываний.
-</p>
-<p style="margin-top:14px">
-03. Сопоставление языковых особенностей с восприятием участников опроса.
-</p>
-</div>
-
-<div class="card">
-<h2>Результаты опроса</h2>
-<div class="stat-empty">
-Данные будут опубликованы после завершения обработки анкет.
-</div>
-</div>
-
-<div class="card">
-<h2>Практическая значимость</h2>
-<p style="margin-top:12px">
-Интерактивный справочник помогает замечать возможный подтекст, учитывать контекст общения и редактировать двусмысленные формулировки.
-</p>
-</div>
 
 </div>
 
@@ -662,7 +553,7 @@ h1{font-size:24px}
 <div class="card">
 <h3>О проекте</h3>
 <p>
-«Между строк» — интерактивный справочник о комплиментах и скрытых смыслах в социальных сетях.
+«Между строк» — интерактивный справочник о комплиментах, контексте и скрытых смыслах в социальных сетях.
 </p>
 </div>
 
@@ -671,31 +562,31 @@ h1{font-size:24px}
 <div class="progress">
 <div id="progressBar"></div>
 </div>
-<p id="progressText">Разобрано 0 из 6 примеров</p>
+<p id="progressText"></p>
+<button class="link-button" id="resetProgress" style="margin-top:12px">Сбросить прогресс</button>
 </div>
 
 <div class="card">
-<h3>Языковые маркеры</h3>
+<h3>Обрати внимание</h3>
 <span class="tag">даже</span>
 <span class="tag">теперь</span>
 <span class="tag">на удивление</span>
 <span class="tag">наконец-то</span>
-<span class="tag">не ожидала</span>
 <p style="margin-top:12px">
-Сами по себе эти слова не являются агрессивными.
+Эти слова сами по себе не являются агрессивными. Значение зависит от ситуации.
 </p>
 </div>
 
 <div class="meta">
 Учебная модель социальной сети.<br>
-Не содержит реальных аккаунтов.
+Без реальных аккаунтов.
 </div>
 
 </aside>
 
 </div>
 
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 
@@ -706,24 +597,20 @@ const posts = [
 id:1,
 category:'appearance',
 author:'София',
-initial:'С',
 color:'#e9dff5',
 text:'Сегодня решила выйти без макияжа.',
-context:'Публикация о естественной внешности.',
 commenter:'Маша',
 comment:'Ты даже без макияжа красивая!',
 marker:'даже',
-analysis:'Частица «даже» может указывать на неожиданность положительной оценки. Возникает возможный подтекст: без макияжа от человека не ожидали привлекательности.',
+analysis:'Частица «даже» выражает неожиданность. Она может создавать впечатление, что без макияжа от человека не ожидали привлекательности.',
 rewrite:'Ты очень красивая!'
 },
 {
 id:2,
 category:'appearance',
 author:'Полина',
-initial:'П',
 color:'#f4dfd6',
-text:'Делюсь своими фотографиями за последний месяц.',
-context:'Публикация с фотографиями автора.',
+text:'Делюсь фотографиями за последний месяц.',
 commenter:'Катя',
 comment:'Ты похудела, теперь вообще красотка!',
 marker:'теперь',
@@ -734,85 +621,193 @@ rewrite:'Ты прекрасно выглядишь!'
 id:3,
 category:'skills',
 author:'Даша',
-initial:'Д',
 color:'#dce8ff',
 text:'Сегодня защитила свой первый проект.',
-context:'Автор делится результатом работы.',
 commenter:'Алина',
 comment:'Не ожидала, что у тебя так хорошо получится.',
 marker:'Не ожидала',
-analysis:'Конструкция выражает неожиданность результата. Она может указывать на то, что собеседник заранее сомневался в способностях автора.',
+analysis:'Конструкция выражает неожиданность результата. Возможно, собеседница заранее сомневалась в способностях автора.',
 rewrite:'У тебя здорово получилось!'
 },
 {
 id:4,
 category:'style',
 author:'Лера',
-initial:'Л',
 color:'#d9ece4',
 text:'Новый образ. Давно хотела попробовать что-то такое.',
-context:'Публикация о новом стиле одежды.',
 commenter:'Настя',
 comment:'Наконец-то ты нашла свой стиль.',
 marker:'Наконец-то',
-analysis:'Слово «наконец-то» обозначает завершение ожидания. Оно может подразумевать, что прежний стиль автора не нравился собеседнику.',
+analysis:'Выражение обозначает завершение ожидания. Оно может подразумевать недовольство прежним стилем автора.',
 rewrite:'Мне очень нравится твой стиль!'
 },
 {
 id:5,
 category:'style',
 author:'Кира',
-initial:'К',
 color:'#f3e6c9',
 text:'Решилась выложить фотографии с новой съёмки.',
-context:'Автор публикует необычный для себя образ.',
 commenter:'Вика',
 comment:'Ты такая смелая, я бы не решилась такое выложить.',
 marker:'я бы не решилась',
-analysis:'Сравнение с собственным поведением допускает разные прочтения: восхищение смелостью или завуалированную критику публикации.',
+analysis:'Сравнение с собственным поведением допускает как восхищение смелостью, так и косвенную критику публикации.',
 rewrite:'Мне нравится, что ты экспериментируешь с образами!'
 },
 {
 id:6,
 category:'skills',
 author:'Женя',
-initial:'Ж',
 color:'#e1e3e8',
 text:'Моя первая самостоятельная презентация.',
-context:'Автор делится новым опытом.',
 commenter:'Саша',
 comment:'Ты на удивление хорошо справилась.',
 marker:'на удивление',
 analysis:'Выражение показывает несоответствие результата ожиданиям. Если ожидания были низкими, похвала может восприниматься как снисходительная.',
 rewrite:'Ты отлично справилась!'
+},
+{
+id:7,
+category:'style',
+author:'Аня',
+color:'#e8e1f5',
+text:'Собрала новый образ из вещей, которые давно лежали в шкафу.',
+commenter:'Лиза',
+comment:'У тебя прекрасное чувство стиля!',
+marker:'',
+analysis:'Прямая положительная оценка без явного противопоставления, сравнения или указания на прежние недостатки.',
+rewrite:'У тебя прекрасное чувство стиля!'
+},
+{
+id:8,
+category:'appearance',
+author:'Мила',
+color:'#f5e0e8',
+text:'Фотографии с сегодняшней прогулки.',
+commenter:'Соня',
+comment:'Тебе очень идёт этот образ!',
+marker:'',
+analysis:'Положительная оценка конкретного образа. В самой формулировке нет явных признаков обесценивания.',
+rewrite:'Тебе очень идёт этот образ!'
+},
+{
+id:9,
+category:'skills',
+author:'Лена',
+color:'#e1eddf',
+text:'Закончила иллюстрацию, над которой работала неделю.',
+commenter:'Юля',
+comment:'Мне очень нравится, как ты работаешь с цветом.',
+marker:'',
+analysis:'Конкретная похвала навыка. Собеседница объясняет, что именно ей нравится, не сравнивая автора с другими людьми.',
+rewrite:'Мне очень нравится, как ты работаешь с цветом.'
 }
 ];
 
-const seen = new Set();
-let currentFilter = 'all';
+const rules = [
+{
+word:'даже',
+note:'Может указывать на неожиданность положительной оценки.',
+example:'Ты даже без макияжа красивая.',
+alternative:'Ты очень красивая.'
+},
+{
+word:'теперь',
+note:'Может противопоставлять настоящее прошлому.',
+example:'Теперь ты хорошо выглядишь.',
+alternative:'Ты хорошо выглядишь.'
+},
+{
+word:'на удивление',
+note:'Выражает несоответствие результата ожиданиям.',
+example:'Ты на удивление хорошо справилась.',
+alternative:'Ты отлично справилась.'
+},
+{
+word:'наконец-то',
+note:'Может подразумевать недовольство предыдущим результатом.',
+example:'Наконец-то ты нашла свой стиль.',
+alternative:'Мне нравится твой стиль.'
+},
+{
+word:'не ожидала',
+note:'Может указывать на прежнее сомнение в способностях.',
+example:'Не ожидала, что у тебя получится.',
+alternative:'У тебя здорово получилось.'
+},
+{
+word:'не ожидал',
+note:'Может указывать на прежнее сомнение в способностях.',
+example:'Не ожидал, что ты так хорошо выступишь.',
+alternative:'Ты отлично выступила.'
+},
+{
+word:'я бы не решилась',
+note:'Сравнение допускает как восхищение, так и косвенную критику.',
+example:'Я бы не решилась такое выложить.',
+alternative:'Мне нравится твоя смелость.'
+},
+{
+word:'для твоего возраста',
+note:'Ограничивает положительную оценку возрастной категорией.',
+example:'Ты хорошо выглядишь для твоего возраста.',
+alternative:'Ты хорошо выглядишь.'
+},
+{
+word:'лучше чем раньше',
+note:'Сравнение может обесценивать предыдущие достижения.',
+example:'У тебя получается лучше чем раньше.',
+alternative:'Мне нравится твой результат.'
+}
+];
 
-function element(tag,cls,text){
-const el=document.createElement(tag);
-if(cls)el.className=cls;
-if(text!==undefined)el.textContent=text;
-return el;
+let saved = {};
+
+try{
+saved=JSON.parse(localStorage.getItem('betweenLinesProgress')||'{}');
+if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};
+}catch{
+saved={};
+}
+
+const answers=['Приятно','Есть подтекст','Зависит от контекста'];
+
+let currentFilter='all';
+
+function el(tag,cls,text){
+const node=document.createElement(tag);
+if(cls)node.className=cls;
+if(text!==undefined)node.textContent=text;
+return node;
+}
+
+function persist(){
+try{
+localStorage.setItem('betweenLinesProgress',JSON.stringify(saved));
+}catch{}
+}
+
+function updateProgress(){
+const count=posts.filter(p=>answers.includes(saved[p.id])).length;
+const text='Разобрано '+count+' из '+posts.length+' примеров';
+$('progressBar').style.width=count/posts.length*100+'%';
+$('progressText').textContent=text;
+$('mobileProgress').textContent=text;
 }
 
 function highlight(target,text,marker){
 target.replaceChildren();
+if(!marker){
+target.textContent=text;
+return;
+}
 const index=text.toLowerCase().indexOf(marker.toLowerCase());
 if(index<0){
 target.textContent=text;
 return;
 }
 target.append(text.slice(0,index));
-target.append(element('mark','',text.slice(index,index+marker.length)));
+target.append(el('mark','',text.slice(index,index+marker.length)));
 target.append(text.slice(index+marker.length));
-}
-
-function updateProgress(){
-$('progressBar').style.width=(seen.size/posts.length*100)+'%';
-$('progressText').textContent='Разобрано '+seen.size+' из '+posts.length+' примеров';
 }
 
 function renderFeed(){
@@ -821,38 +816,36 @@ $('posts').replaceChildren();
 posts.filter(p=>currentFilter==='all'||p.category===currentFilter)
 .forEach(p=>{
 
-const card=element('article','card');
-const person=element('div','person');
-const avatar=element('div','avatar',p.initial);
+const card=el('article','card');
+const person=el('div','person');
+const avatar=el('div','avatar',p.author[0]);
 avatar.style.background=p.color;
 
-const info=element('div');
+const info=el('div');
 info.append(
-element('div','name',p.author),
-element('div','time','Учебный пример · '+String(p.id).padStart(2,'0'))
+el('div','name',p.author),
+el('div','time','Учебная публикация')
 );
 person.append(avatar,info);
 
-const comment=element('div','comment');
-const ca=element('div','avatar',p.commenter[0]);
+const comment=el('div','comment');
+const ca=el('div','avatar',p.commenter[0]);
 ca.style.background='#edf0f5';
 
-const cb=element('div','comment-body');
-const commentText=element('p','comment-text',p.comment);
-
-const toggle=element('button','link-button','Разобрать комментарий');
-toggle.setAttribute('aria-expanded','false');
-
-const analysis=element('div','analysis');
+const cb=el('div','comment-body');
+const text=el('p','comment-text',p.comment);
+const question=el('p','question','Как воспринимается этот комплимент?');
+const choices=el('div','choices');
+const analysis=el('div','analysis');
 analysis.hidden=true;
-analysis.append(
-element('p','',p.analysis),
-element('p','','Вариант без нежелательного подтекста:'),
-element('p','',p.rewrite)
-);
 
-const edit=element('button','secondary','Открыть в редакторе');
+const reaction=el('p','meta');
+const explanation=el('p','',p.analysis);
+const alternative=el('p','',p.marker?'Возможная формулировка: '+p.rewrite:'Формулировку необязательно менять.');
+
+const edit=el('button','secondary','Открыть в редакторе');
 edit.style.marginTop='12px';
+
 edit.onclick=()=>{
 openView('editor');
 $('input').value=p.comment;
@@ -861,39 +854,47 @@ analyzeText();
 $('rewriteInput').value=p.rewrite;
 };
 
-analysis.append(edit);
+analysis.append(reaction,explanation,alternative,edit);
 
-toggle.onclick=()=>{
-analysis.hidden=!analysis.hidden;
-toggle.setAttribute('aria-expanded',String(!analysis.hidden));
-
-if(!analysis.hidden){
-highlight(commentText,p.comment,p.marker);
-seen.add(p.id);
+function reveal(answer){
+saved[p.id]=answer;
+persist();
 updateProgress();
-toggle.textContent='Скрыть разбор';
-}else{
-commentText.textContent=p.comment;
-toggle.textContent='Разобрать комментарий';
+
+[...choices.children].forEach(b=>{
+b.classList.toggle('selected',b.textContent===answer);
+b.setAttribute('aria-pressed',String(b.textContent===answer));
+});
+
+reaction.textContent='Твоя оценка: '+answer;
+highlight(text,p.comment,p.marker);
+analysis.hidden=false;
 }
-};
+
+answers.forEach(answer=>{
+const b=el('button','choice',answer);
+b.setAttribute('aria-pressed','false');
+b.onclick=()=>reveal(answer);
+choices.append(b);
+});
 
 cb.append(
-element('div','name',p.commenter),
-commentText,
-toggle,
-analysis
+el('div','name',p.commenter),
+text,question,choices,analysis
 );
+
 comment.append(ca,cb);
 
 card.append(
 person,
-element('p','post-text',p.text),
-element('div','context',p.context),
+el('p','post-text',p.text),
 comment
 );
 
 $('posts').append(card);
+
+if(answers.includes(saved[p.id]))reveal(saved[p.id]);
+
 });
 }
 
@@ -907,11 +908,13 @@ renderFeed();
 
 function openView(id){
 document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+
 document.querySelectorAll('.nav').forEach(b=>{
 const active=b.dataset.view===id;
 b.classList.toggle('active',active);
 b.setAttribute('aria-current',active?'page':'false');
 });
+
 window.scrollTo(0,0);
 }
 
@@ -921,91 +924,137 @@ b.onclick=()=>openView(b.dataset.view);
 
 const chats=[
 {
+title:'Поддержка',
+name:'Аня',
+context:'Близкая подруга',
 messages:[
 ['mine','Я наконец-то выспалась после экзаменов.'],
-['other','Ты сегодня такая красивая!'],
-['mine','Спасибо, сама чувствую себя намного лучше.']
+['other','Ты сегодня такая красивая!']
 ],
-analysis:'В этом контексте похвала воспринимается как поддержка. Собеседница не добавляет сравнений или указаний на недостатки.'
+replies:[
+['Спасибо!','Пожалуйста! Рада, что ты отдохнула.','В данном контексте комплимент может быть проявлением поддержки.'],
+['А обычно нет?','Нет, я просто хотела тебя порадовать.','Уточнение помогает прояснить смысл, хотя слово «сегодня» само по себе не выражает критику.'],
+['Что ты имеешь в виду?','Ты выглядишь отдохнувшей и счастливой.','Прямой вопрос позволяет уточнить намерение собеседника.']
+]
 },
 {
+title:'Фотография',
+name:'Вика',
+context:'Знакомая из университета',
 messages:[
-['mine','Как тебе моя фотография?'],
-['other','Ты сегодня такая красивая!'],
-['mine','А обычно нет?'],
-['other','Ну, сегодня особенно.']
+['mine','Как тебе моя новая фотография?'],
+['other','Ты сегодня такая красивая!']
 ],
-analysis:'Та же фраза может вызвать сомнение из-за акцента на слове «сегодня». Однако временное уточнение не доказывает отрицательного намерения. Важны отношения и предыдущий опыт общения.'
+replies:[
+['Спасибо!','Тебе очень идёт этот образ.','Положительная реакция возможна и здесь. Смысл фразы не обязательно отрицательный.'],
+['Почему именно сегодня?','Я имела в виду эту фотографию.','Акцент на времени допускает разные интерпретации. Уточнение уменьшает неопределённость.'],
+['Мне неприятно такое сравнение.','Поняла. Не хотела тебя задеть.','Сообщение о собственных чувствах позволяет обозначить границы без обвинения.']
+]
+},
+{
+title:'Способности',
+name:'Катя',
+context:'Одногруппница',
+messages:[
+['mine','Я получила отличную оценку за проект!'],
+['other','Не ожидала, что у тебя так хорошо получится.']
+],
+replies:[
+['Спасибо.','Поздравляю с результатом!','Можно принять положительную часть сообщения, не вступая в обсуждение подтекста.'],
+['А почему не ожидала?','Я не знала, что ты так хорошо разбираешься в теме.','Вопрос помогает выяснить, с чем была связана неожиданность.'],
+['Лучше просто поздравь меня.','Хорошо, ты молодец!','Прямая просьба помогает обозначить предпочтительную форму общения.']
+]
+},
+{
+title:'Внешность',
+name:'Лера',
+context:'Комментарий к фотографии',
+messages:[
+['mine','Мне очень нравятся эти фотографии.'],
+['other','Ты похудела, теперь вообще красотка!']
+],
+replies:[
+['Спасибо за комплимент.','Тебе очень идёт этот образ.','Пользователь может принять комплимент, даже если его формулировка двусмысленна.'],
+['Я и раньше себе нравилась.','Поняла, не хотела сравнивать.','Ответ показывает, что положительная оценка не должна зависеть от изменения веса.'],
+['Давай не обсуждать мой вес.','Хорошо, извини.','Обозначение личных границ помогает отказаться от нежелательной темы.']
+]
 }
 ];
 
 let chatIndex=0;
 
 function renderChat(){
+const chat=chats[chatIndex];
+
+$('chatName').textContent=chat.name;
+$('chatAvatar').textContent=chat.name[0];
+$('chatContext').textContent=chat.context;
+
 $('messages').replaceChildren(
-element('div','chat-time','Учебная ситуация '+(chatIndex+1))
+el('div','chat-time','Ситуация '+(chatIndex+1)+' из '+chats.length)
 );
-chats[chatIndex].messages.forEach(m=>{
-$('messages').append(element('div','message '+(m[0]==='mine'?'mine':''),m[1]));
+
+chat.messages.forEach(m=>{
+$('messages').append(el('div','message '+(m[0]==='mine'?'mine':''),m[1]));
 });
+
 $('contextResult').hidden=true;
-$('contextButton').textContent='Разобрать контекст';
+$('replies').replaceChildren();
+$('replyQuestion').hidden=false;
+
+chat.replies.forEach(reply=>{
+const b=el('button','choice',reply[0]);
+
+b.onclick=()=>{
+$('messages').append(
+el('div','message mine',reply[0]),
+el('div','message',reply[1])
+);
+
+$('replies').replaceChildren();
+$('replyQuestion').hidden=true;
+
+$('contextResult').replaceChildren(
+el('h3','','Разбор реакции'),
+el('p','',reply[2]),
+el('p','note','Ответ собеседника — один из возможных сценариев, а не прогноз реального общения.')
+);
+
+$('contextResult').hidden=false;
+};
+
+$('replies').append(b);
+});
+
+[...$('chatFilters').children].forEach((b,i)=>{
+b.classList.toggle('active',i===chatIndex);
+});
+
 }
 
-document.querySelectorAll('[data-chat]').forEach(b=>{
+chats.forEach((chat,i)=>{
+const b=el('button','chip',chat.title);
 b.onclick=()=>{
-chatIndex=Number(b.dataset.chat);
-document.querySelectorAll('[data-chat]').forEach(x=>x.classList.toggle('active',x===b));
+chatIndex=i;
 renderChat();
 };
+$('chatFilters').append(b);
 });
 
-$('contextButton').onclick=()=>{
-const box=$('contextResult');
-box.hidden=!box.hidden;
-box.textContent=chats[chatIndex].analysis;
-$('contextButton').textContent=box.hidden?'Разобрать контекст':'Скрыть разбор';
-};
+$('restartChat').onclick=renderChat;
 
-const rules=[
-{
-word:'даже',
-note:'Может выражать неожиданность и указывать на заниженные ожидания.'
-},
-{
-word:'теперь',
-note:'Может противопоставлять настоящее прошлому.'
-},
-{
-word:'на удивление',
-note:'Выражает несоответствие результата ожиданиям.'
-},
-{
-word:'наконец-то',
-note:'Может подразумевать недовольство предыдущим результатом.'
-},
-{
-word:'не ожидала',
-note:'Может указывать на прежнее сомнение в способностях.'
-},
-{
-word:'не ожидал',
-note:'Может указывать на прежнее сомнение в способностях.'
-},
-{
-word:'я бы не решилась',
-note:'Сравнение допускает как восхищение, так и косвенную критику.'
-},
-{
-word:'для твоего возраста',
-note:'Ограничивает положительную оценку возрастной категорией.'
-}
-];
+$('nextChat').onclick=()=>{
+chatIndex=(chatIndex+1)%chats.length;
+renderChat();
+};
 
 function findMarkers(text){
 const sorted=[...rules].sort((a,b)=>b.word.length-a.word.length);
+
 const pattern=sorted.map(r=>r.word).join('|');
+
 const regex=new RegExp('(?<![а-яё])(?:'+pattern+')(?![а-яё])','giu');
+
 return [...text.matchAll(regex)].map(m=>({
 text:m[0],
 index:m.index,
@@ -1024,6 +1073,7 @@ $('analysisResult').hidden=true;
 
 function analyzeText(){
 const text=$('input').value.trim();
+
 if(!text){
 notify('Сначала введи комментарий');
 return;
@@ -1032,33 +1082,46 @@ return;
 const matches=findMarkers(text);
 const output=$('highlighted');
 output.replaceChildren();
+
 let last=0;
 
 matches.forEach(m=>{
 output.append(text.slice(last,m.index));
-output.append(element('mark','',m.text));
+output.append(el('mark','',m.text));
 last=m.index+m.text.length;
 });
 
 output.append(text.slice(last));
-
 $('markerNotes').replaceChildren();
 
 if(matches.length){
+
 matches.forEach(m=>{
-const p=element('p','','«'+m.text+'»: '+m.rule.note);
+const p=el('p','','«'+m.text+'»: '+m.rule.note);
 p.style.marginTop='12px';
 $('markerNotes').append(p);
 });
+
 }else{
-$('markerNotes').append(element('p','','Маркеры из словаря не найдены. Это не исключает двусмысленности.'));
+
+$('markerNotes').append(
+el('p','note','Маркеры из словаря не найдены. Это не исключает двусмысленности.')
+);
+
 }
 
 $('analysisResult').hidden=false;
 $('compareResult').hidden=true;
 
 const exact=posts.find(p=>p.comment.toLowerCase()===text.toLowerCase());
+
 $('rewriteInput').value=exact?exact.rewrite:'';
+
+if(!exact&&matches.length){
+const tip=el('p','note','Попробуй сохранить саму похвалу, убрав нежелательное сравнение или указание на низкие ожидания.');
+$('markerNotes').append(tip);
+}
+
 }
 
 $('analyze').onclick=analyzeText;
@@ -1071,6 +1134,10 @@ updateCounter();
 $('input').focus();
 };
 
+$('rewriteInput').addEventListener('input',()=>{
+$('compareResult').hidden=true;
+});
+
 $('compare').onclick=()=>{
 const original=$('input').value.trim();
 const revised=$('rewriteInput').value.trim();
@@ -1080,17 +1147,21 @@ notify('Введи новую формулировку');
 return;
 }
 
-const a=findMarkers(original).length;
-const b=findMarkers(revised).length;
+const a=findMarkers(original);
+const b=findMarkers(revised);
+
+const removed=[...new Set(a.map(m=>m.rule.word))]
+.filter(word=>!b.some(m=>m.rule.word===word));
+
+$('compareResult').replaceChildren(
+el('h3','','Сравнение формулировок'),
+el('p','rewrite','Было: '+original),
+el('p','rewrite','Стало: '+revised),
+el('p','',removed.length?'Убраны выражения: '+removed.join(', '):'Исходные языковые маркеры не были удалены или отсутствовали.'),
+el('p','note','Проверь, сохранилась ли положительная оценка. Отсутствие маркеров не гарантирует отсутствия скрытого подтекста.')
+);
 
 $('compareResult').hidden=false;
-$('compareResult').replaceChildren(
-element('h3','','Сравнение формулировок'),
-element('p','rewrite','Было: '+original),
-element('p','rewrite','Стало: '+revised),
-element('p','','Маркеры из словаря: '+a+' → '+b),
-element('p','note','Количество маркеров не является показателем агрессии. Проверь, сохранилась ли положительная оценка и исчезло ли нежелательное сравнение.')
-);
 };
 
 $('copy').onclick=async()=>{
@@ -1107,12 +1178,12 @@ notify('Сообщение скопировано');
 }catch{
 $('rewriteInput').focus();
 $('rewriteInput').select();
-notify('Текст выделен. Скопируй его вручную.');
+notify('Текст выделен. Скопируй вручную.');
 }
 };
 
-posts.slice(0,4).forEach(p=>{
-const b=element('button','secondary',p.marker);
+posts.filter(p=>p.marker).forEach(p=>{
+const b=el('button','secondary',p.marker);
 b.onclick=()=>{
 $('input').value=p.comment;
 updateCounter();
@@ -1121,25 +1192,76 @@ analyzeText();
 $('quickExamples').append(b);
 });
 
-rules.forEach(r=>{
-const row=element('div','dictionary-row');
-const b=element('button');
-const title=element('span','',r.word);
-const sign=element('span','','+');
+function renderDictionary(){
+const query=$('search').value.trim().toLowerCase();
+
+$('dictionaryList').replaceChildren();
+
+const filtered=rules.filter(r=>
+[r.word,r.note,r.example].join(' ').toLowerCase().includes(query)
+);
+
+if(!filtered.length){
+$('dictionaryList').append(
+el('p','meta','Ничего не найдено. Попробуй другое слово.')
+);
+return;
+}
+
+filtered.forEach(r=>{
+const row=el('div','dictionary-row');
+const b=el('button');
+const title=el('span','',r.word);
+const sign=el('span','','+');
+
 b.append(title,sign);
 b.setAttribute('aria-expanded','false');
-const p=element('p','',r.note);
-p.hidden=true;
 
-b.onclick=()=>{
-p.hidden=!p.hidden;
-sign.textContent=p.hidden?'+':'−';
-b.setAttribute('aria-expanded',String(!p.hidden));
+const detail=el('div');
+detail.hidden=true;
+
+detail.append(
+el('p','',r.note),
+el('p','','Пример: '+r.example),
+el('p','','Можно иначе: '+r.alternative)
+);
+
+const test=el('button','secondary','Проверить в редакторе');
+test.style.marginTop='12px';
+
+test.onclick=()=>{
+openView('editor');
+$('input').value=r.example;
+updateCounter();
+analyzeText();
+$('rewriteInput').value=r.alternative;
 };
 
-row.append(b,p);
+detail.append(test);
+
+b.onclick=()=>{
+detail.hidden=!detail.hidden;
+sign.textContent=detail.hidden?'+':'−';
+b.setAttribute('aria-expanded',String(!detail.hidden));
+};
+
+row.append(b,detail);
 $('dictionaryList').append(row);
+
 });
+}
+
+$('search').addEventListener('input',renderDictionary);
+
+$('resetProgress').onclick=()=>{
+if(confirm('Сбросить все оценки комментариев?')){
+saved={};
+persist();
+renderFeed();
+updateProgress();
+notify('Прогресс сброшен');
+}
+};
 
 let toastTimer;
 
@@ -1154,6 +1276,7 @@ $('toast').hidden=true;
 
 renderFeed();
 renderChat();
+renderDictionary();
 updateCounter();
 updateProgress();
 
